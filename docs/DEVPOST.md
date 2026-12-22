@@ -1,6 +1,6 @@
 # Devpost submission — copy/paste text (English)
 
-> Replace `<INSTALL_LINK>`, `<YOUTUBE_LINK>` and `<APP_ID>` before submitting.
+> Replace `<YOUTUBE_LINK>` with the public YouTube video before submitting.
 
 ## Project name
 Dubidu Case Context — Doobie for Jira & Confluence
@@ -48,13 +48,13 @@ Wrap inside the Dubidu mobile app for parents, Teamwork Graph integration, Marke
 Built on **Atlassian Forge** (`manifest.yml`, Forge functions, UI Kit, Custom UI, KVS) and integrated with **Jira** (issue panel, project page, issue properties, comments, JQL search), **Confluence** (space + page creation and updates in storage format) and **Rovo** (two agents, five reusable actions, `rovo:mcp`).
 
 ## Testing instructions
-1. Install with `<INSTALL_LINK>` on a site with Jira, Confluence and Rovo. Approve the scopes.
+1. Install with `[installation link](https://developer.atlassian.com/console/install/01617062-f6cb-4d0c-a44e-0e84bd9a57f9?signature=AYABeFJvmnoAMUzBDvy2GbTz2agAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBI0k24574Kp3jqScH%2FGtqjwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDKmDKCmrCArlsF71OgIBEIA7F3wzTVwCuLYfVssWzLft9uAAk5ToyURE6QtOREPpAV676oSHWSvPJ4msmHnSHibNNCR%2BISjomPs4AngAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEpvjj%2BR6w3Ul7lKHJxmCcrAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM4EBz%2BF5Ne27S1gsGAgEQgDvPoTqdEk1j1jc56ozQ%2BliDk5NvmE%2BIcAQkda3p8uNSCC6eDljSneJuY0KtsvjBfoGtOOzAV%2Fsx7Ih82wAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd3%2BDC%2Fmx%2B%2BDffhl6AbYAYQAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxVw3HODjwJ12gt6QgCARCAO4lKdd5IfE41MQoI%2BDSlb%2BRfAYhDAomPaX5SnMzYDTvbwcL0OKO8fR8UaJon7fDA6J%2BfwY1m86%2FF5sngAgAAAAAMAAAQAAAAAAAAAAAAAAAAABGw%2FtEZgXwk3dK%2FvvF0sk3%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADITZtmxdceHrQT%2BB%2B3%2FwnN5MEtPWHl0POnU72x9%2BTlXJYQTXVynlHnfCrCNt3HsBBebeF5iEOJOVg9KtMfqLioL3tU%3D&product=confluence&product=jira)` on a site with Jira, Confluence and Rovo. Approve the scopes.
 2. Create a Jira issue with summary **`DBD-12 · Child Case`** (any project/issue type). Open it: the *Dubidu Child Context* panel links automatically. Other demo children: `DBD-07` (38 sessions), `DBD-21` (3 sessions → compact Wrap).
 3. In the panel click **Generate Wrap**, swipe through the cards and click **Share to Confluence** (the app creates the *Child Cases* space, key `CHILD`; if space creation is not permitted on your site, create a space with key `CHILD` first).
 4. Click **Ask Doobie** → try "Summarize this child's progress over the last month", "Find a replacement shadow teacher for this child", "Draft an observation report in Confluence" (the agent asks for confirmation before creating pages).
 5. Open **Rovo Chat → Doobie Family Letters** to see a second agent reusing the same actions.
 6. Project sidebar → **Dubidu Cases**.
-7. MCP: an admin enables external MCP clients for the app (Atlassian Administration → Apps → Sites → Connected apps). Connect `https://mcp.atlassian.com/forge/<APP_ID>` in Claude Desktop/Claude Code/Cursor and follow `skill.md`.
+7. MCP: an admin enables external MCP clients for the app (Atlassian Administration → Apps → Sites → Connected apps). Connect `https://mcp.atlassian.com/forge/01617062-f6cb-4d0c-a44e-0e84bd9a57f9` in Claude Desktop/Claude Code/Cursor and follow `skill.md`.
 No external accounts or keys are required — the app ships with fictional demo data.
 
 ---
@@ -91,7 +91,7 @@ action:
 ```
 
 ## Bonus write-up — Best app with Atlassian MCP
-The app's `rovo:mcp` module exposes the same five actions as MCP tools through the Atlassian MCP server (`https://mcp.atlassian.com/forge/<APP_ID>`, OAuth 2.1, user permissions). There is **no separate MCP logic**: the tool handlers are the action handlers, which call the same core as the Jira UI. We publish an open-source **`skill.md`** that third-party agents (Claude Desktop, Claude Code, Cursor) can add: how to connect, the tool table, when to call each tool, example prompts, and mandatory privacy rules (no names, no diagnoses, confirmation before write tools, no invented numbers). Demo: a psychologist in Claude Desktop asks "Summarize DBD-12's progress and draft the Wrap" → `get-child-progress` → `generate-child-wrap` → the Confluence page appears.
+The app's `rovo:mcp` module exposes the same five actions as MCP tools through the Atlassian MCP server (`https://mcp.atlassian.com/forge/01617062-f6cb-4d0c-a44e-0e84bd9a57f9`, OAuth 2.1, user permissions). There is **no separate MCP logic**: the tool handlers are the action handlers, which call the same core as the Jira UI. We publish an open-source **`skill.md`** that third-party agents (Claude Desktop, Claude Code, Cursor) can add: how to connect, the tool table, when to call each tool, example prompts, and mandatory privacy rules (no names, no diagnoses, confirmation before write tools, no invented numbers). Demo: a psychologist in Claude Desktop asks "Summarize DBD-12's progress and draft the Wrap" → `get-child-progress` → `generate-child-wrap` → the Confluence page appears.
 
 ```yaml
 rovo:mcp:
