@@ -49,7 +49,6 @@ const openExternal = async (url: string) => {
   else window.open(url, "_blank", "noopener");
 };
 /** Confluence's own PDF export of the saved Wrap page. */
-const pdfUrl = (page: { id?: string; url: string }) => (page.id ? `${page.url.split("/wiki/")[0]}/wiki/spaces/flyingpdf/pdfpageexport.action?pageId=${page.id}` : page.url);
 
 function Sparkline({ points }: { points: { month: string; value: number }[] }) {
   if (points.length < 2) return null;
@@ -173,7 +172,7 @@ function CardBody({ card, nickname }: { card: Card; nickname: string }) {
         </ul>
       );
     case "outro":
-      return <img className="doobie" src="./doobie-sleep.png" alt={`Doobie says goodbye to ${nickname}`} />;
+      return <img className="doobie" src="./doobie-cheer.png" alt={`Doobie cheers for ${nickname}`} />;
   }
 }
 
@@ -268,12 +267,12 @@ function App() {
                 <button className="btn primary" onClick={share} disabled={sharing || !isForge}>{sharing ? "Saving to Confluence…" : "Share to Confluence"}</button>
               )}
               {saved && <button className="btn" onClick={share} disabled={sharing}>{sharing ? "Updating…" : "Update page"}</button>}
-              <button className="btn" disabled={!saved} title={saved ? "Confluence PDF export" : "Share to Confluence first"} onClick={() => saved && void openExternal(pdfUrl(saved))}>
+              <button className="btn" disabled={!saved} title={saved ? "Open the page, then ••• → Export → PDF" : "Share to Confluence first"} onClick={() => saved && void openExternal(saved.url)}>
                 Export PDF
               </button>
               {shareError && <p className="err">{shareError}</p>}
               {saved ? (
-                <p className="hint">Saved as “{saved.title}”. Export PDF opens Confluence's PDF export to send to the family.</p>
+                <p className="hint">Saved as “{saved.title}”. For a PDF: Export PDF opens the page — then choose ••• → Export → PDF.</p>
               ) : (
                 <p className="hint">Share to Confluence first to keep a permanent copy and export it as PDF.</p>
               )}
