@@ -1,0 +1,4 @@
+node_modules/
+static/wrap/build/
+static/wrap/node_modules/
+.env
