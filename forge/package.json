@@ -2,7 +2,7 @@
   "name": "dubidu-case-context",
   "version": "1.0.0",
   "private": true,
-  "description": "Dubidu Case Context for Atlassian \u2014 Forge app (Jira + Confluence + Rovo + MCP) for special-needs case teams. Codegeist 2026.",
+  "description": "DUBIDU for Atlassian \u2014 Forge app (Jira + Confluence + Rovo + MCP) for special-needs case teams. Codegeist 2026.",
   "license": "MIT",
   "scripts": {
     "sync:engine": "cp ../shared/engine.ts src/engine/engine.ts && cp ../shared/demo.ts src/engine/demo.ts",

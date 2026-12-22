@@ -1,4 +1,4 @@
-# Dubidu Case Context — Forge app for Codegeist 2026
+# DUBIDU — Forge app for Codegeist 2026
 # Jira (issue panel + project page) · Confluence (reports & Wrap pages) · Rovo (2 agents, 5 reusable actions) · Atlassian MCP (rovo:mcp)
 #
 # Run `forge register` once: it replaces app.id below with your own app id.
@@ -223,7 +223,7 @@ modules:
   # ---------------------------------------------------------------- Atlassian MCP server
   rovo:mcp:
     - key: dubidu-mcp
-      name: Dubidu Case Context
+      name: DUBIDU
       tools:
         - get-child-progress
         - get-session-notes

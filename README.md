@@ -1,8 +1,8 @@
-# Dubidu Case Context — Codegeist 2026
+# DUBIDU — Codegeist 2026
 
 > **Category:** Apps for Specialized Industries (healthcare / special education) · **Bonus:** Best Agents (Rovo) · Best app with Atlassian MCP
 
-**Dubidu Case Context** brings the context of a child with special educational needs into the place where inclusive-school and child-development-clinic teams manage cases: **Jira**, **Confluence** and **Rovo**.
+**DUBIDU** brings the context of a child with special educational needs into the place where inclusive-school and child-development-clinic teams manage cases: **Jira**, **Confluence** and **Rovo**.
 
 Support for one child involves parents, a shadow teacher, a psychologist, a special-needs teacher (GPK) and an inclusion coordinator. Their context is scattered across daily teacher notes, psychologist observations, parent chats and spreadsheets. Coordinators can't see the full picture before deciding (change teacher? new target? refer to therapy?), semester reports take hours to assemble, and parents rarely get a summary that is easy to understand and motivating.
 

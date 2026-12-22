@@ -1,8 +1,8 @@
-# Dubidu Case Context — Privacy Policy
+# DUBIDU — Privacy Policy
 
 _Last updated: 23 December 2026_
 
-**What the app processes.** Dubidu Case Context shows special-needs case information (pseudonymous child reference such as `DBD-12`, initials, session scores, notes and moods) inside Jira, Confluence and Rovo.
+**What the app processes.** DUBIDU shows special-needs case information (pseudonymous child reference such as `DBD-12`, initials, session scores, notes and moods) inside Jira, Confluence and Rovo.
 
 **Demo mode (default).** The app ships with fictional sample data only. No real child data is included.
 

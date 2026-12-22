@@ -3,7 +3,7 @@
 > Replace `<YOUTUBE_LINK>` with the public YouTube video before submitting.
 
 ## Project name
-Dubidu Case Context — Doobie for Jira & Confluence
+DUBIDU — Doobie for Jira & Confluence
 
 ## Tagline
 Turn scattered notes about children with special needs into decisions, reports and a year-in-review families love — inside Jira, Confluence and Rovo.
@@ -96,7 +96,7 @@ The app's `rovo:mcp` module exposes the same five actions as MCP tools through t
 ```yaml
 rovo:mcp:
   - key: dubidu-mcp
-    name: Dubidu Case Context
+    name: DUBIDU
     tools: [get-child-progress, get-session-notes, find-matching-teachers, generate-child-wrap, create-observation-report]
 ```
 

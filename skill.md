@@ -1,16 +1,16 @@
 ---
 name: dubidu-case-context
-description: Use the Dubidu Case Context MCP tools (Atlassian MCP server, Forge rovo:mcp) to summarise a special-needs child's progress, read session notes, find matching shadow teachers, and create a year-in-review Wrap or an observation report in Confluence. Trigger when the user mentions a Dubidu case reference such as DBD-12, a Child Case issue in Jira, a Wrap, or an observation report.
+description: Use the DUBIDU MCP tools (Atlassian MCP server, Forge rovo:mcp) to summarise a special-needs child's progress, read session notes, find matching shadow teachers, and create a year-in-review Wrap or an observation report in Confluence. Trigger when the user mentions a Dubidu case reference such as DBD-12, a Child Case issue in Jira, a Wrap, or an observation report.
 license: MIT
 ---
 
-# Dubidu Case Context — skill for third-party agents
+# DUBIDU — skill for third-party agents
 
-Open-source skill for **Claude Desktop, Claude Code, Cursor** or any MCP client. It teaches the agent how to use the five tools that the **Dubidu Case Context** Forge app exposes through the **Atlassian MCP server** (`rovo:mcp` module). The tools run inside Atlassian Forge with the same resolvers as the in-product Rovo agent — there is no separate logic.
+Open-source skill for **Claude Desktop, Claude Code, Cursor** or any MCP client. It teaches the agent how to use the five tools that the **DUBIDU** Forge app exposes through the **Atlassian MCP server** (`rovo:mcp` module). The tools run inside Atlassian Forge with the same resolvers as the in-product Rovo agent — there is no separate logic.
 
 ## 1. Connect
 
-Prerequisites: the Dubidu Case Context app is installed on your Atlassian site, and a site/org admin has allowed external MCP access for it (**Atlassian Administration → Apps → Sites → your site → Connected apps → Dubidu Case Context → allow MCP clients**). External exposure is off by default.
+Prerequisites: the DUBIDU app is installed on your Atlassian site, and a site/org admin has allowed external MCP access for it (**Atlassian Administration → Apps → Sites → your site → Connected apps → DUBIDU → allow MCP clients**). External exposure is off by default.
 
 MCP endpoint (OAuth 2.1 — you pick the site and approve the scopes in the browser):
 

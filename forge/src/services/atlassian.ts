@@ -203,7 +203,7 @@ export async function ensureSpace(): Promise<Space> {
     const payload = {
       key,
       name: SPACE_NAME,
-      description: { plain: { value: "Dubidu case documentation: observation reports and Wraps (created by Dubidu Case Context).", representation: "plain" } },
+      description: { plain: { value: "Dubidu case documentation: observation reports and Wraps (created by DUBIDU).", representation: "plain" } },
     };
     for (const who of ["app", "user"] as Requester[]) {
       const res = await confluence(who)(route`/wiki/rest/api/space`, {
@@ -265,7 +265,7 @@ async function upsertPageIn(space: Space, title: string, storageBody: string): P
             status: "current",
             title,
             body: { representation: "storage", value: storageBody },
-            version: { number: version + 1, message: "Updated by Dubidu Case Context" },
+            version: { number: version + 1, message: "Updated by DUBIDU" },
           }),
         }),
         "Update page",
