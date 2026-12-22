@@ -1,8 +1,8 @@
-# Dubidu Case Context — Codegeist 2026
+# DUBIDU — Codegeist 2026
 
 > **Category:** Apps for Specialized Industries (healthcare / special education) · **Bonus:** Best Agents (Rovo) · Best app with Atlassian MCP
 
-**Dubidu Case Context** brings the context of a child with special educational needs into the place where inclusive-school and child-development-clinic teams manage cases: **Jira**, **Confluence** and **Rovo**.
+**DUBIDU** brings the context of a child with special educational needs into the place where inclusive-school and child-development-clinic teams manage cases: **Jira**, **Confluence** and **Rovo**.
 
 Support for one child involves parents, a shadow teacher, a psychologist, a special-needs teacher (GPK) and an inclusion coordinator. Their context is scattered across daily teacher notes, psychologist observations, parent chats and spreadsheets. Coordinators can't see the full picture before deciding (change teacher? new target? refer to therapy?), semester reports take hours to assemble, and parents rarely get a summary that is easy to understand and motivating.
 
@@ -66,7 +66,7 @@ docs/                      Devpost write-up, setup guide
 
 ## Install (judges)
 
-1. Open the **installation link** from the Devpost submission and install on a site with **Jira, Confluence and Rovo** enabled. Approve the requested scopes.
+1. Open the **[installation link](https://developer.atlassian.com/console/install/01617062-f6cb-4d0c-a44e-0e84bd9a57f9?signature=AYABeFJvmnoAMUzBDvy2GbTz2agAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBI0k24574Kp3jqScH%2FGtqjwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDKmDKCmrCArlsF71OgIBEIA7F3wzTVwCuLYfVssWzLft9uAAk5ToyURE6QtOREPpAV676oSHWSvPJ4msmHnSHibNNCR%2BISjomPs4AngAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEpvjj%2BR6w3Ul7lKHJxmCcrAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM4EBz%2BF5Ne27S1gsGAgEQgDvPoTqdEk1j1jc56ozQ%2BliDk5NvmE%2BIcAQkda3p8uNSCC6eDljSneJuY0KtsvjBfoGtOOzAV%2Fsx7Ih82wAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd3%2BDC%2Fmx%2B%2BDffhl6AbYAYQAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxVw3HODjwJ12gt6QgCARCAO4lKdd5IfE41MQoI%2BDSlb%2BRfAYhDAomPaX5SnMzYDTvbwcL0OKO8fR8UaJon7fDA6J%2BfwY1m86%2FF5sngAgAAAAAMAAAQAAAAAAAAAAAAAAAAABGw%2FtEZgXwk3dK%2FvvF0sk3%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADITZtmxdceHrQT%2BB%2B3%2FwnN5MEtPWHl0POnU72x9%2BTlXJYQTXVynlHnfCrCNt3HsBBebeF5iEOJOVg9KtMfqLioL3tU%3D&product=confluence&product=jira)** (also in the Devpost submission) and install on a site with **Jira, Confluence and Rovo** enabled. Approve the requested scopes.
 2. In Jira, create (or open) any issue — ideally of type *Child Case* — whose summary contains a demo reference, e.g. **`DBD-12 · Child Case`**. The **Dubidu Child Context** panel links it automatically (or use the *Link child* form in the panel).
    Demo children: **DBD-12** (Elementary Grade 2 · ADHD & sensory regulation · 42 sessions), **DBD-07** (Kindergarten · speech delay · 38 sessions), **DBD-21** (Grade 5 · autism support · 3 sessions → compact Wrap).
 3. Click **Generate Wrap** → swipe the story → **Share to Confluence**. The app creates the Confluence space **Child Cases** (key `CHILD`) on first use; if your user/app cannot create spaces, create one with key `CHILD` and retry.

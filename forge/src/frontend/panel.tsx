@@ -19,7 +19,8 @@ import ForgeReconciler, {
   TextArea,
   useProductContext,
 } from "@forge/react";
-import { invoke, Modal, rovo } from "@forge/bridge";
+import { invoke, rovo } from "@forge/bridge";
+import { WrapDialog } from "./wrapDialog";
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 
@@ -69,11 +70,11 @@ interface PanelData {
 const AGENT = { type: "forge" as const, agentKey: "doobie-case-assistant", agentName: "Doobie Case Assistant" };
 const trendLozenge = (a: Aspect) =>
   a.trend === "up" ? (
-    <Lozenge appearance="success">▲ {a.change}</Lozenge>
+    <Lozenge appearance="success">▲ +{a.change}</Lozenge>
   ) : a.trend === "down" ? (
     <Lozenge appearance="removed">▼ {a.change}</Lozenge>
   ) : (
-    <Lozenge appearance="default">● {a.change}</Lozenge>
+    <Lozenge appearance="default">steady</Lozenge>
   );
 
 function LinkChildForm({ children, issueKey, onLinked, current }: { children: ChildSummary[]; issueKey: string | null; onLinked: () => void; current?: string }) {
@@ -118,6 +119,7 @@ function App() {
   const [showReport, setShowReport] = useState(false);
   const [notes, setNotes] = useState("");
   const [relinking, setRelinking] = useState(false);
+  const [wrapOpen, setWrapOpen] = useState(false);
 
   const load = async () => {
     setState(null);
@@ -219,7 +221,7 @@ function App() {
             </Text>
             <Inline space="space.050">
               {trendLozenge(a)}
-              {a.belowTarget ? <Lozenge appearance="moved">below target {a.target}</Lozenge> : <Lozenge appearance="success">on target</Lozenge>}
+              {a.belowTarget ? <Lozenge appearance="moved">avg below target {a.target}</Lozenge> : <Lozenge appearance="success">on target</Lozenge>}
             </Inline>
           </Inline>
         ))}
@@ -248,9 +250,7 @@ function App() {
           🐻‍❄️ Ask Doobie
         </Button>
         <Button
-          onClick={() =>
-            new Modal({ resource: "wrap-ui", size: "max", title: `Dubidu Wrap — ${ref}`, context: { childRef: ref, issueKey: data.issueKey } }).open()
-          }
+          onClick={() => setWrapOpen(true)}
         >
           ✨ Generate Wrap
         </Button>
@@ -303,6 +303,7 @@ function App() {
       <Text size="small" color="color.text.subtlest">
         Source: Dubidu session report cards, {p.period.from} → {p.period.to}. Not a medical diagnosis.
       </Text>
+      {wrapOpen && <WrapDialog childRef={ref} onClose={() => setWrapOpen(false)} />}
     </Stack>
   );
 }

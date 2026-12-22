@@ -1,4 +1,4 @@
-// Dubidu Case Context — deterministic engine.
+// DUBIDU — deterministic engine.
 //
 // One source of truth for every number shown in Jira, Confluence, Rovo and MCP.
 // Pure TypeScript, no imports: the same file is copied into forge/src/engine and

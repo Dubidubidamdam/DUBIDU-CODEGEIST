@@ -17,7 +17,7 @@ Buat site dev gratis berisi Jira + Confluence + Rovo: https://developer.atlassia
 ```bash
 cd forge
 npm install
-forge register            # ketik nama "Dubidu Case Context" — app.id di manifest otomatis diganti
+forge register            # ketik nama "DUBIDU" — app.id di manifest otomatis diganti
 npm run predeploy         # salin engine + build Custom UI Wrap
 forge deploy -e development
 forge install --site NAMA.atlassian.net --product jira
@@ -29,7 +29,7 @@ Uji: buat issue Jira dengan summary `DBD-12 · Child Case` → panel **Dubidu Ch
 ```bash
 forge deploy -e production
 ```
-developer.atlassian.com/console → app **Dubidu Case Context** → **Distribution** → isi form singkat (privacy: "no personal data stored; demo data fictional") → **Start sharing** → salin **installation link** → coba instal di site bersih.
+developer.atlassian.com/console → app **DUBIDU** → **Distribution** → isi form singkat (privacy: "no personal data stored; demo data fictional") → **Start sharing** → salin **installation link** → coba instal di site bersih.
 
 ## 4. (Opsional) data asli dari backend
 ```bash
@@ -45,7 +45,7 @@ forge deploy -e production
 Tanpa langkah ini app tetap jalan dengan **data demo bawaan** (angka sama persis dengan seed).
 
 ## 5. MCP (bonus kedua)
-Admin site: **admin.atlassian.com → Apps → Sites → (site) → Connected apps → Dubidu Case Context → izinkan MCP client**.
+Admin site: **admin.atlassian.com → Apps → Sites → (site) → Connected apps → DUBIDU → izinkan MCP client**.
 Claude Desktop → Settings → Connectors → Add custom connector → `https://mcp.atlassian.com/forge/<APP_ID>` (APP_ID = UUID di `app.id` manifest). Lihat `skill.md`.
 
 ## 6. AI gratis untuk app mobile (Doobie chat & smart matching)

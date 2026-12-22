@@ -2,7 +2,7 @@
   "name": "dubidu-case-context",
   "version": "1.0.0",
   "private": true,
-  "description": "Dubidu Case Context for Atlassian — Forge app (Jira + Confluence + Rovo + MCP) for special-needs case teams. Codegeist 2026.",
+  "description": "DUBIDU for Atlassian \u2014 Forge app (Jira + Confluence + Rovo + MCP) for special-needs case teams. Codegeist 2026.",
   "license": "MIT",
   "scripts": {
     "sync:engine": "cp ../shared/engine.ts src/engine/engine.ts && cp ../shared/demo.ts src/engine/demo.ts",
@@ -12,7 +12,8 @@
     "lint": "forge lint",
     "predeploy": "npm run sync:engine && npm run build:wrap",
     "deploy": "forge deploy -e development",
-    "deploy:prod": "npm run predeploy && forge deploy -e production"
+    "deploy:prod": "npm run predeploy && forge deploy -e production",
+    "forge": "forge"
   },
   "dependencies": {
     "@forge/api": "^8.0.0",
@@ -23,8 +24,10 @@
     "react": "^18.3.1"
   },
   "devDependencies": {
+    "@forge/cli": "^16.2.0",
     "@types/node": "^22.10.0",
     "@types/react": "^18.3.12",
+    "node": "^24.24.0",
     "tsx": "^4.19.0",
     "typescript": "^5.7.0"
   }

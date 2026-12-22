@@ -14,7 +14,7 @@ git push -u origin main
 git switch -c backend
 git add -A
 git status                     # cek: TIDAK ada .env, node_modules, build/, src/generated/
-git commit -m "feat: Dubidu Case Context Forge app + /api/forge backend + free LLM gateway"
+git commit -m "feat: DUBIDU Forge app + /api/forge backend + free LLM gateway"
 git push -u origin backend
 ```
 
@@ -31,7 +31,7 @@ Folder `forge/` sudah berisi UI yang berfungsi (panel, project page, Wrap), jadi
 5. ```bash
    cd forge
    npm install
-   forge register                 # nama: Dubidu Case Context → app.id di manifest.yml terisi
+   forge register                 # nama: DUBIDU → app.id di manifest.yml terisi
    npm run predeploy              # sync engine + build Custom UI Wrap
    forge deploy -e development
    forge install --site NAMA-SITE.atlassian.net --product jira

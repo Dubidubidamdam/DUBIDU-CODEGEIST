@@ -1,4 +1,4 @@
-// /api/forge/* — read-only API for the "Dubidu Case Context" Forge app (Codegeist 2026).
+// /api/forge/* — read-only API for the "DUBIDU" Forge app (Codegeist 2026).
 // Protected by X-Forge-Key (lib/forgeAuth.ts). All responses are anonymised (lib/forgeSnapshot.ts)
 // and every number is computed by the shared deterministic engine (lib/engine/engine.ts).
 import { Router } from "express";
