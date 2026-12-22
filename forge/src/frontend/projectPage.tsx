@@ -12,7 +12,8 @@ import ForgeReconciler, {
   Text,
   useProductContext,
 } from "@forge/react";
-import { invoke, Modal, rovo } from "@forge/bridge";
+import { invoke, rovo } from "@forge/bridge";
+import { WrapDialog } from "./wrapDialog";
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 interface ChildSummary {
@@ -33,13 +34,12 @@ interface Data {
   dataMode: "live" | "demo";
 }
 
-const openWrap = (ref: string, issueKey?: string | null) =>
-  new Modal({ resource: "wrap-ui", size: "max", title: `Dubidu Wrap — ${ref}`, context: { childRef: ref, issueKey: issueKey ?? null } }).open();
 
 function App() {
   const context = useProductContext();
   const projectKey = (context?.extension as { project?: { key?: string } } | undefined)?.project?.key;
   const [state, setState] = useState<Result<Data> | null>(null);
+  const [wrapRef, setWrapRef] = useState<string | null>(null);
 
   useEffect(() => {
     if (context) void invoke("listCases", { projectKey }).then((r) => setState(r as Result<Data>));
@@ -91,7 +91,7 @@ function App() {
                 key: "actions",
                 content: (
                   <Inline space="space.050">
-                    <Button spacing="compact" onClick={() => openWrap(c.ref, issue?.key)}>
+                    <Button spacing="compact" onClick={() => setWrapRef(c.ref)}>
                       Wrap
                     </Button>
                     <Button
@@ -117,6 +117,7 @@ function App() {
           {issues.filter((i) => i.childRef).length} of {issues.length} issues in this project are linked to a Dubidu child.
         </Text>
       )}
+      {wrapRef && <WrapDialog childRef={wrapRef} onClose={() => setWrapRef(null)} />}
     </Stack>
   );
 }

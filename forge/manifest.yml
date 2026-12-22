@@ -14,6 +14,13 @@ modules:
       title: Dubidu Child Context
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
 
+  jira:issueAction:
+    - key: dubidu-wrap-action
+      resource: wrap-ui
+      resolver:
+        function: resolver
+      render: default
+      title: Dubidu Wrap
   jira:projectPage:
     - key: dubidu-cases
       resource: project-page
