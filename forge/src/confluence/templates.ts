@@ -112,7 +112,7 @@ export function observationPage(r: ObservationReport, issue?: { key: string; url
 ${p.aspects
   .map(
     (a) =>
-      `<tr><td>${esc(a.aspect)}</td><td>${a.average}</td><td>${a.latest}</td><td>${status(a.trend === "up" ? `▲ +${a.change}` : a.trend === "down" ? `▼ ${a.change}` : `● ${a.change}`, a.trend === "up" ? "Green" : a.trend === "down" ? "Red" : "Grey")}</td><td>${a.target}</td><td>${bar(a.average)}</td></tr>`,
+      `<tr><td>${esc(a.aspect)}</td><td>${a.average}</td><td>${a.latest}</td><td>${status(a.trend === "up" ? `▲ +${a.change}` : a.trend === "down" ? `▼ ${a.change}` : `steady (${a.change >= 0 ? "+" : ""}${a.change})`, a.trend === "up" ? "Green" : a.trend === "down" ? "Red" : "Grey")}</td><td>${a.target}</td><td>${bar(a.average)}</td></tr>`,
   )
   .join("")}
 </tbody></table>
