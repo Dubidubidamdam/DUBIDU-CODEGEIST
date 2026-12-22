@@ -36,7 +36,7 @@ In Indonesia, a child with special educational needs in an inclusive school is s
 Keeping numbers trustworthy while still letting an agent be helpful; designing for strict privacy (pseudonymous references only, no names, no diagnosis); making the app meaningful for judges who don't have Dubidu data; and fitting Rovo actions, MCP tools and UI onto a single implementation.
 
 ## Accomplishments
-A complete loop from data to decision to document: panel → agent → Confluence page → Jira comment, available in Jira, Rovo Chat and external MCP clients with identical results.
+A complete loop from data to decision to document: panel → agent → Confluence page → Jira comment, served by the same actions in Jira, Rovo Chat and external MCP clients.
 
 ## What we learned
 Rovo actions are a great unit of reuse: once an action is well described, a second agent and an external MCP client can use it with zero new code.
@@ -91,7 +91,7 @@ action:
 ```
 
 ## Bonus write-up — Best app with Atlassian MCP
-The app's `rovo:mcp` module exposes the same five actions as MCP tools through the Atlassian MCP server (`https://mcp.atlassian.com/forge/01617062-f6cb-4d0c-a44e-0e84bd9a57f9`, OAuth 2.1, user permissions). There is **no separate MCP logic**: the tool handlers are the action handlers, which call the same core as the Jira UI. We publish an open-source **`skill.md`** that third-party agents (Claude Desktop, Claude Code, Cursor) can add: how to connect, the tool table, when to call each tool, example prompts, and mandatory privacy rules (no names, no diagnoses, confirmation before write tools, no invented numbers). Demo: a psychologist in Claude Desktop asks "Summarize DBD-12's progress and draft the Wrap" → `get-child-progress` → `generate-child-wrap` → the Confluence page appears.
+The app's `rovo:mcp` module exposes the same five actions as MCP tools through the Atlassian MCP server (`https://mcp.atlassian.com/forge/01617062-f6cb-4d0c-a44e-0e84bd9a57f9`, OAuth 2.1, user permissions). There is **no separate MCP logic**: the tool handlers are the action handlers, which call the same core as the Jira UI. We publish an open-source **`skill.md`** that third-party agents (Claude Desktop, Claude Code, Cursor) can add: how to connect, the tool table, when to call each tool, example prompts, and mandatory privacy rules (no names, no diagnoses, confirmation before write tools, no invented numbers). Example: a psychologist in Claude Desktop asks "Summarize DBD-12's progress and draft the Wrap" → `get-child-progress` → `generate-child-wrap` → the Confluence page appears.
 
 ```yaml
 rovo:mcp:
@@ -107,7 +107,7 @@ Development assisted by Claude Code (Anthropic). Runtime AI: Atlassian Rovo. Opt
 
 ## Video script (under 5 minutes, English)
 1. **0:00–0:40 Problem** — scattered context, manual reports; who the users are; field-research clips.
-2. **0:40–1:00 Data source** — a shadow teacher fills a report card in the Dubidu mobile app.
+2. **0:40–1:00 Context** — the Dubidu app families and shadow teachers use (brief shot; the Forge app runs on fictional demo data, live sync is the next step).
 3. **1:00–1:50 Jira** — coordinator opens `DBD-12 · Child Case` → Dubidu Child Context panel: trend, needs attention.
 4. **1:50–2:50 Rovo** — "Summarize progress" → "Find a replacement teacher": agent cites sessions and explains matches.
 5. **2:50–3:50 Wrap** — "Create this year's Wrap" → story cards (••• → Dubidu Wrap) → Share to Confluence → page + Jira comment.
