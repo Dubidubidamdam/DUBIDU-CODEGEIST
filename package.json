@@ -1,0 +1,8 @@
+{
+  "name": "dubidu-codegeist",
+  "private": true,
+  "description": "Dubidu Case Context for Atlassian — Codegeist 2026 monorepo (Forge app + Dubidu backend)",
+  "scripts": {
+    "sync:engine": "cp shared/engine.ts forge/src/engine/engine.ts && cp shared/demo.ts forge/src/engine/demo.ts && mkdir -p backend/src/lib/engine && cp shared/engine.ts backend/src/lib/engine/engine.ts && cp shared/demo.ts backend/src/lib/engine/demo.ts"
+  }
+}

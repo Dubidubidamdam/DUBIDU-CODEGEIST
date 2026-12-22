@@ -1,0 +1,254 @@
+# Dubidu Case Context — Forge app for Codegeist 2026
+# Jira (issue panel + project page) · Confluence (reports & Wrap pages) · Rovo (2 agents, 5 reusable actions) · Atlassian MCP (rovo:mcp)
+#
+# Run `forge register` once: it replaces app.id below with your own app id.
+
+modules:
+  # ---------------------------------------------------------------- Jira
+  jira:issuePanel:
+    - key: dubidu-child-context
+      resource: panel
+      resolver:
+        function: resolver
+      render: native
+      title: Dubidu Child Context
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  jira:projectPage:
+    - key: dubidu-cases
+      resource: project-page
+      resolver:
+        function: resolver
+      render: native
+      title: Dubidu Cases
+
+  # ---------------------------------------------------------------- Rovo agents
+  rovo:agent:
+    - key: doobie-case-assistant
+      name: Doobie Case Assistant
+      description: Case-management assistant for special-needs support teams. Reads Dubidu session reports, mood check-ins and teacher matching, cites its sources, and drafts Wraps and observation reports in Confluence.
+      icon: resource:wrap-ui;doobie.png
+      prompt: resource:agent-prompts;doobie-agent.md
+      conversationStarters:
+        - Summarize this child's progress over the last month
+        - What should we focus on in the next sessions?
+        - Find a replacement shadow teacher for this child
+        - Create this year's Wrap for the parents
+        - Draft an observation report in Confluence
+      actions:
+        - get-child-progress
+        - get-session-notes
+        - find-matching-teachers
+        - generate-child-wrap
+        - create-observation-report
+
+    # Second agent reusing the same actions (proof that the actions are reusable)
+    - key: doobie-family-letters
+      name: Doobie Family Letters
+      description: Writes warm, data-grounded progress messages for parents using the same Dubidu actions.
+      icon: resource:wrap-ui;doobie.png
+      prompt: resource:agent-prompts;wrap-writer-agent.md
+      conversationStarters:
+        - Write a short weekly update for the parents of DBD-12
+        - What can the family practise at home this week?
+        - Create the 2026 Wrap for DBD-07
+      actions:
+        - get-child-progress
+        - get-session-notes
+        - generate-child-wrap
+
+  # ---------------------------------------------------------------- Reusable actions (also MCP tools)
+  action:
+    - key: get-child-progress
+      name: Get child progress
+      function: fn-progress
+      actionVerb: GET
+      description: "Child progress from Dubidu report cards: score per aspect (1-5), trend, session count, strongest/weakest aspect, items needing attention, source sessions. Use for progress questions."
+      inputs:
+        childRef:
+          title: Child reference
+          type: string
+          required: false
+          description: Dubidu case reference such as DBD-12. Optional when called from a linked Jira issue.
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: false
+          description: Key of the Child Case issue, e.g. CASE-3. Filled automatically inside Jira.
+        periodDays:
+          title: Period in days
+          type: integer
+          required: false
+          description: Length of the period in days, ending at the latest session (default 30).
+
+    - key: get-session-notes
+      name: Get session notes
+      function: fn-notes
+      actionVerb: GET
+      description: "Latest Dubidu session notes: daily note, achievement, sensory note, improved/attention items and home tips. Use for recent events or what to practise at home."
+      inputs:
+        childRef:
+          title: Child reference
+          type: string
+          required: false
+          description: Dubidu case reference such as DBD-12. Optional when called from a linked Jira issue.
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: false
+          description: Key of the Child Case issue. Filled automatically inside Jira.
+        limit:
+          title: Number of sessions
+          type: integer
+          required: false
+          description: How many recent sessions to return (default 5, max 20).
+
+    - key: find-matching-teachers
+      name: Find matching teachers
+      function: fn-matching
+      actionVerb: GET
+      description: Top verified shadow teachers for a child via Dubidu smart matching (skill fit to weakest aspects, rating, location) with why-a-good-fit reasons. Excludes the current teacher.
+      inputs:
+        childRef:
+          title: Child reference
+          type: string
+          required: false
+          description: Dubidu case reference such as DBD-12. Optional when called from a linked Jira issue.
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: false
+          description: Key of the Child Case issue. Filled automatically inside Jira.
+        city:
+          title: City
+          type: string
+          required: false
+          description: Preferred city of the teacher (defaults to the child's city).
+        limit:
+          title: Number of teachers
+          type: integer
+          required: false
+          description: How many teachers to return (default 3).
+
+    - key: generate-child-wrap
+      name: Generate child Wrap
+      function: fn-wrap
+      actionVerb: CREATE
+      description: Creates the Dubidu Wrap (year in review) and saves it as a Confluence page in Child Cases; comments the link on the Jira issue. Returns link, yearly numbers, moments, mood, next focus. Confirm first.
+      inputs:
+        childRef:
+          title: Child reference
+          type: string
+          required: false
+          description: Dubidu case reference such as DBD-12. Optional when called from a linked Jira issue.
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: false
+          description: Key of the Child Case issue. Filled automatically inside Jira.
+        year:
+          title: Year
+          type: integer
+          required: false
+          description: Calendar year of the Wrap (defaults to the year of the latest session).
+        highlights:
+          title: Best moments
+          type: string
+          required: false
+          description: Optional session numbers of the 3 best moments chosen by the agent, separated by | (e.g. 12|27|40).
+        agentNote:
+          title: Message for parents
+          type: string
+          required: false
+          description: Optional warm 2–3 sentence message for the family, shown at the top of the page. Must not contain numbers that are not in the data.
+
+    - key: create-observation-report
+      name: Create observation report
+      function: fn-observation
+      actionVerb: CREATE
+      description: "Drafts an observation report page in Confluence (Child Cases): identity (initials), period, progress per aspect, findings, recommendations, home notes, sources; links it on the Jira issue. Confirm first."
+      inputs:
+        childRef:
+          title: Child reference
+          type: string
+          required: false
+          description: Dubidu case reference such as DBD-12. Optional when called from a linked Jira issue.
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: false
+          description: Key of the Child Case issue. Filled automatically inside Jira.
+        psychologistNotes:
+          title: Psychologist notes
+          type: string
+          required: false
+          description: Optional notes from the psychologist to include in the report.
+        periodDays:
+          title: Period in days
+          type: integer
+          required: false
+          description: Length of the observation period in days (default 30).
+
+  # ---------------------------------------------------------------- Atlassian MCP server
+  rovo:mcp:
+    - key: dubidu-mcp
+      name: Dubidu Case Context
+      tools:
+        - get-child-progress
+        - get-session-notes
+        - find-matching-teachers
+        - generate-child-wrap
+        - create-observation-report
+
+  # ---------------------------------------------------------------- Functions
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: fn-progress
+      handler: index.getChildProgressAction
+    - key: fn-notes
+      handler: index.getSessionNotesAction
+    - key: fn-matching
+      handler: index.findMatchingTeachersAction
+    - key: fn-wrap
+      handler: index.generateChildWrapAction
+    - key: fn-observation
+      handler: index.createObservationReportAction
+
+resources:
+  - key: panel
+    path: src/frontend/panel.tsx
+  - key: project-page
+    path: src/frontend/projectPage.tsx
+  - key: wrap-ui
+    path: static/wrap/build
+  - key: agent-prompts
+    path: src/prompts
+
+app:
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+
+permissions:
+  content:
+    styles:
+      - unsafe-inline
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app
+    - read:confluence-content.all
+    - read:confluence-content.summary
+    - write:confluence-content
+    - read:confluence-space.summary
+    - write:confluence-space
+    - read:page:confluence
+    - write:page:confluence
+    - read:space:confluence
+  external:
+    fetch:
+      backend:
+        - address: https://dubidu-api.vercel.app
